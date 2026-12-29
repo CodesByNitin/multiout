@@ -22,31 +22,29 @@ pub fn decode_to_f32(src_bytes: &[u8], encoding: SampleEncoding, dst: &mut [f32]
     let mut written = 0usize;
     match encoding {
         SampleEncoding::F32 => {
-            for (chunk, out) in src_bytes.chunks_exact(4).zip(dst.iter_mut()) {
-                let s = f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+            for (chunk, out) in src_bytes.as_chunks::<4>().0.iter().zip(dst.iter_mut()) {
+                let s = f32::from_le_bytes(*chunk);
                 *out = if s.is_finite() { s } else { 0.0 };
                 written += 1;
             }
         }
         SampleEncoding::F64 => {
-            for (chunk, out) in src_bytes.chunks_exact(8).zip(dst.iter_mut()) {
-                let s = f64::from_le_bytes([
-                    chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7],
-                ]);
+            for (chunk, out) in src_bytes.as_chunks::<8>().0.iter().zip(dst.iter_mut()) {
+                let s = f64::from_le_bytes(*chunk);
                 *out = if s.is_finite() { s as f32 } else { 0.0 };
                 written += 1;
             }
         }
         SampleEncoding::I16 => {
             const SCALE: f32 = 1.0 / 32768.0;
-            for (chunk, out) in src_bytes.chunks_exact(2).zip(dst.iter_mut()) {
-                *out = i16::from_le_bytes([chunk[0], chunk[1]]) as f32 * SCALE;
+            for (chunk, out) in src_bytes.as_chunks::<2>().0.iter().zip(dst.iter_mut()) {
+                *out = i16::from_le_bytes(*chunk) as f32 * SCALE;
                 written += 1;
             }
         }
         SampleEncoding::I24Packed => {
             const SCALE: f32 = 1.0 / 8_388_608.0;
-            for (chunk, out) in src_bytes.chunks_exact(3).zip(dst.iter_mut()) {
+            for (chunk, out) in src_bytes.as_chunks::<3>().0.iter().zip(dst.iter_mut()) {
                 let raw = ((chunk[2] as i32) << 24)
                     | ((chunk[1] as i32) << 16)
                     | ((chunk[0] as i32) << 8);
@@ -56,16 +54,16 @@ pub fn decode_to_f32(src_bytes: &[u8], encoding: SampleEncoding, dst: &mut [f32]
         }
         SampleEncoding::I24InI32 => {
             const SCALE: f32 = 1.0 / 8_388_608.0;
-            for (chunk, out) in src_bytes.chunks_exact(4).zip(dst.iter_mut()) {
-                let raw = i32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]) >> 8;
+            for (chunk, out) in src_bytes.as_chunks::<4>().0.iter().zip(dst.iter_mut()) {
+                let raw = i32::from_le_bytes(*chunk) >> 8;
                 *out = raw as f32 * SCALE;
                 written += 1;
             }
         }
         SampleEncoding::I32 => {
             const SCALE: f32 = 1.0 / 2_147_483_648.0;
-            for (chunk, out) in src_bytes.chunks_exact(4).zip(dst.iter_mut()) {
-                *out = i32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]) as f32 * SCALE;
+            for (chunk, out) in src_bytes.as_chunks::<4>().0.iter().zip(dst.iter_mut()) {
+                *out = i32::from_le_bytes(*chunk) as f32 * SCALE;
                 written += 1;
             }
         }
@@ -84,28 +82,28 @@ pub fn encode_from_f32(src: &[f32], encoding: SampleEncoding, dst_bytes: &mut [u
     let mut frames_written = 0usize;
     match encoding {
         SampleEncoding::F32 => {
-            for (&s, chunk) in src.iter().zip(dst_bytes.chunks_exact_mut(4)) {
+            for (&s, chunk) in src.iter().zip(dst_bytes.as_chunks_mut::<4>().0.iter_mut()) {
                 let clean = if s.is_finite() { s } else { 0.0 };
-                chunk.copy_from_slice(&clean.to_le_bytes());
+                *chunk = clean.to_le_bytes();
                 frames_written += 1;
             }
         }
         SampleEncoding::F64 => {
-            for (&s, chunk) in src.iter().zip(dst_bytes.chunks_exact_mut(8)) {
+            for (&s, chunk) in src.iter().zip(dst_bytes.as_chunks_mut::<8>().0.iter_mut()) {
                 let clean = if s.is_finite() { s as f64 } else { 0.0 };
-                chunk.copy_from_slice(&clean.to_le_bytes());
+                *chunk = clean.to_le_bytes();
                 frames_written += 1;
             }
         }
         SampleEncoding::I16 => {
-            for (&s, chunk) in src.iter().zip(dst_bytes.chunks_exact_mut(2)) {
+            for (&s, chunk) in src.iter().zip(dst_bytes.as_chunks_mut::<2>().0.iter_mut()) {
                 let v = (s.clamp(-1.0, 1.0) * 32767.0).round() as i16;
-                chunk.copy_from_slice(&v.to_le_bytes());
+                *chunk = v.to_le_bytes();
                 frames_written += 1;
             }
         }
         SampleEncoding::I24Packed => {
-            for (&s, chunk) in src.iter().zip(dst_bytes.chunks_exact_mut(3)) {
+            for (&s, chunk) in src.iter().zip(dst_bytes.as_chunks_mut::<3>().0.iter_mut()) {
                 let v = (s.clamp(-1.0, 1.0) * 8_388_607.0).round() as i32;
                 let bytes = v.to_le_bytes();
                 chunk.copy_from_slice(&bytes[..3]);
@@ -113,16 +111,16 @@ pub fn encode_from_f32(src: &[f32], encoding: SampleEncoding, dst_bytes: &mut [u
             }
         }
         SampleEncoding::I24InI32 => {
-            for (&s, chunk) in src.iter().zip(dst_bytes.chunks_exact_mut(4)) {
+            for (&s, chunk) in src.iter().zip(dst_bytes.as_chunks_mut::<4>().0.iter_mut()) {
                 let v = ((s.clamp(-1.0, 1.0) * 8_388_607.0).round() as i32) << 8;
-                chunk.copy_from_slice(&v.to_le_bytes());
+                *chunk = v.to_le_bytes();
                 frames_written += 1;
             }
         }
         SampleEncoding::I32 => {
-            for (&s, chunk) in src.iter().zip(dst_bytes.chunks_exact_mut(4)) {
+            for (&s, chunk) in src.iter().zip(dst_bytes.as_chunks_mut::<4>().0.iter_mut()) {
                 let v = (s.clamp(-1.0, 1.0) * 2_147_483_647.0).round() as i32;
-                chunk.copy_from_slice(&v.to_le_bytes());
+                *chunk = v.to_le_bytes();
                 frames_written += 1;
             }
         }

@@ -231,13 +231,12 @@ fn render_session(
     let _ = consumer.clear();
 
     // Pre-fill endpoint buffer with silence before Start to avoid initial startup glitch.
-    if buffer_frames > 0 {
-        if let Ok(_ptr) = unsafe { render_client.GetBuffer(buffer_frames as u32) } {
-            let _ = unsafe {
-                render_client
-                    .ReleaseBuffer(buffer_frames as u32, AUDCLNT_BUFFERFLAGS_SILENT.0 as u32)
-            };
-        }
+    if buffer_frames > 0
+        && let Ok(_ptr) = unsafe { render_client.GetBuffer(buffer_frames as u32) }
+    {
+        let _ = unsafe {
+            render_client.ReleaseBuffer(buffer_frames as u32, AUDCLNT_BUFFERFLAGS_SILENT.0 as u32)
+        };
     }
 
     unsafe { client.Start() }
