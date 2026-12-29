@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="MultiOut logo">
+  <defs>
+    <linearGradient id="mo-bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C202A"/>
+      <stop offset="100%" stop-color="#101217"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#mo-bg)" stroke="#383F4F" stroke-width="2"/>
+  <path d="M18 32H29M29 32L44 21M29 32H45M29 32L44 43" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="32" r="5.4" fill="#F1F5F9"/>
+  <circle cx="46" cy="21" r="4.6" fill="#3B82F6"/>
+  <circle cx="47" cy="32" r="4.6" fill="#34D399"/>
+  <circle cx="46" cy="43" r="4.6" fill="#60A5FA"/>
+</svg>

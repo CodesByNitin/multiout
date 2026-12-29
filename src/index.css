@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 245 246 248;
+  --surface: 255 255 255;
+  --surface-hover: 248 249 252;
+  --border: 226 230 237;
+  --border-strong: 203 210 222;
+  --fg: 17 24 39;
+  --fg-muted: 75 85 99;
+  --fg-subtle: 120 130 146;
+  --accent: 37 99 235;
+  --accent-hover: 29 78 216;
+  --accent-soft: 219 234 254;
+  --success: 22 163 74;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 16 18 23;
+  --surface: 24 27 34;
+  --surface-hover: 30 34 43;
+  --border: 38 43 54;
+  --border-strong: 56 63 79;
+  --fg: 235 239 246;
+  --fg-muted: 156 165 181;
+  --fg-subtle: 108 117 134;
+  --accent: 59 130 246;
+  --accent-hover: 96 165 250;
+  --accent-soft: 27 48 84;
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle Fluent-style range slider */
+input[type="range"].mo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 20px;
+}
+
+input[type="range"].mo-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+input[type="range"].mo-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].mo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: rgb(var(--fg));
+  border: 2px solid rgb(var(--accent));
+  margin-top: -5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].mo-slider:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].mo-slider:focus-visible {
+  outline: none;
+}
+
+input[type="range"].mo-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.35);
+}
+
+/* Sleek thin scrollbar */
+.mo-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.mo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.mo-scroll::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-strong) / 0.7);
+  border-radius: 9999px;
+}
+.mo-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--fg-subtle) / 0.7);
+}

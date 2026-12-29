@@ -1,0 +1,98 @@
+name: Bug Report
+description: Report a bug, crash, audio glitch, or device routing problem in MultiOut.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please fill out the details below so we can reproduce it.
+        **Do not include passwords, tokens, or personal/private information in logs or screenshots.**
+
+  - type: input
+    id: app_version
+    attributes:
+      label: MultiOut version
+      description: Shown in Settings → MultiOut version (e.g., 1.0.0).
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows version & build
+      description: Shown in Settings → Windows build (or press Win+R and run `winver`).
+      placeholder: "Windows 11 25H2 (build 26200)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capture_mode
+    attributes:
+      label: Capture mode
+      description: Shown on the Primary card or in Settings while mirroring.
+      options:
+        - Process Loopback (Pre-volume)
+        - Endpoint Loopback (Fallback)
+        - Idle / Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: devices
+    attributes:
+      label: Audio devices involved
+      description: List your Primary (default) device and selected Mirror outputs (wired, USB, HDMI/DP, Bluetooth, sample rates if known).
+      placeholder: |
+        Primary: Laptop speakers (48 kHz, stereo)
+        Mirror 1: Sony WH-1000XM5 (Bluetooth)
+        Mirror 2: USB headset (44.1 kHz, stereo)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the exact steps leading to the bug.
+      placeholder: |
+        1. Open MultiOut
+        2. Select ...
+        3. Click Start Mirroring
+        4. Play audio in ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: What happened instead? (Include any error message shown in the UI.)
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant diagnostics / logs
+      description: Optional — copy WASAPI latency, buffer fill, drift ppm, drop/under counts, or console logs (redact any sensitive info).
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Quick checks
+      options:
+        - label: I tested with standard shared-mode audio (not exclusive-mode or DRM-protected video).
+        - label: I removed any private paths, tokens, or personal information from pasted logs/screenshots.

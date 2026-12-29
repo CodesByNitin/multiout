@@ -1,0 +1,50 @@
+name: Feature Request
+description: Suggest an improvement or new capability for MultiOut.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your idea for improving **MultiOut**. Please keep requests focused on one feature or workflow.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Audio engine / sync
+        - Device management / Bluetooth
+        - Mixer & per-device controls
+        - UI / UX / accessibility
+        - Settings, profiles, or tray
+        - Packaging / installer
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do that isn't possible or convenient today?
+      placeholder: "When I switch between my desk speakers and headset..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you'd like MultiOut to behave.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional — any workarounds or other approaches you've tried.
+    validations:
+      required: false
