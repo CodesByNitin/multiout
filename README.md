@@ -19,6 +19,7 @@ Lightweight Windows desktop utility that mirrors system audio to multiple wired,
 
 <p>
   <a href="#highlights">Highlights</a> ·
+  <a href="#screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#installation">Install</a> ·
@@ -104,11 +105,26 @@ Verified against the current `v1.0.0` implementation:
 - Minimize to system tray with quick Open, Start/Stop Mirroring, Mute All, and Quit actions.
 - Optional Start with Windows (autostart), Remember last session, configurable global shortcuts (`Ctrl+Alt+M` toggle mirroring, `Ctrl+Alt+Shift+M` mute all), and single-instance enforcement.
 
-## Screenshots & media
+## Screenshots
 
-Product screenshots and demo recordings have **not been captured yet**. To keep this repository honest, no placeholder or mock UI screenshots are included.
+<table>
+  <tr>
+    <td align="center" width="33%" valign="top">
+      <img src="assets/screenshots/main-window.png" alt="MultiOut main window mirroring system audio to two playback devices in pre-volume mode" width="100%"><br>
+      <sub><b>Live multi-device mirroring</b><br>Primary stays untouched while audio mirrors to selected outputs with <code>Pre-vol</code> capture.</sub>
+    </td>
+    <td align="center" width="33%" valign="top">
+      <img src="assets/screenshots/device-controls.png" alt="MultiOut expanded device card showing balance, delay compensation, and live drift diagnostics" width="100%"><br>
+      <sub><b>Per-device tuning &amp; telemetry</b><br>Balance, delay presets (<code>0 / 120 / 180 ms</code>), buffer fill, drift trim, and drop counters.</sub>
+    </td>
+    <td align="center" width="33%" valign="top">
+      <img src="assets/screenshots/settings.png" alt="MultiOut settings modal showing theme selector and audio engine options" width="100%"><br>
+      <sub><b>Engine &amp; system settings</b><br>Dark/Light/System theme, buffer cushion, process loopback, drift sync, and auto-reconnect.</sub>
+    </td>
+  </tr>
+</table>
 
-Once captured from a live Windows session, place real assets in `assets/screenshots/` and `assets/demos/` (recommended shots: `main-window-dark.png`, `main-window-light.png`, `device-expanded.png`, `profiles-popover.png`, `settings-modal.png`, and an optional short `overview.gif`). See [docs/TESTING.md](docs/TESTING.md) for the manual hardware testing checklist to run alongside capture.
+<sub>Real captures from Windows (dark theme). Light-theme captures and a short demo clip are planned.</sub>
 
 ## How it works
 
@@ -251,7 +267,8 @@ See [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) for the complete direct depende
 multiout/
 ├── assets/
 │   ├── banners/            # GitHub social preview / README banner
-│   └── branding/           # Vector SVG and raster PNG app logos
+│   ├── branding/           # Vector SVG and raster PNG app logos
+│   └── screenshots/        # Optimized UI screenshots shown in README
 ├── docs/                   # Research, architecture, audio engine, testing, deps
 ├── src/                    # React + TypeScript strict frontend
 │   ├── components/         # Shared UI primitives (icons, slider, toggle)
@@ -296,7 +313,7 @@ MultiOut has **no accounts, no analytics, and no telemetry**. It makes no outbou
 **Planned**
 - [ ] Physical hardware acoustic verification & published idle CPU/RAM measurements across wired, USB, HDMI, and Bluetooth devices
 - [ ] Real application screenshots and short demo clip in `assets/`
-- [ ] Switch repository to public & attach real UI screenshots in `assets/`
+- [ ] Switch repository to public & add light-theme screenshot / demo clip in `assets/`
 
 **Potential future extensions**
 - [ ] Per-application audio routing (architecture reserves `CaptureSource::ApplicationProcess { pid }`)
